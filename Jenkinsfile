@@ -12,27 +12,23 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Building Auth Service'
-
-                sh 'java -version'
-                sh 'mvn -version'
-                sh 'mvn clean compile'
+                echo 'Building Auth Service using Gradle'
+                sh 'chmod +x gradlew'
+                sh './gradlew clean build'
             }
         }
 
         stage('Test') {
             steps {
                 echo 'Running Unit Tests'
-
-                sh 'mvn test'
+                sh './gradlew test'
             }
         }
 
         stage('Package') {
             steps {
-                echo 'Packaging Spring Boot Application'
-
-                sh 'mvn clean package -DskipTests'
+                echo 'Packaging Auth Service'
+                sh './gradlew bootJar'
             }
         }
     }
