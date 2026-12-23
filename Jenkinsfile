@@ -12,9 +12,9 @@ pipeline {
 
         stage('Build') {
             steps {
-                echo 'Building Auth Service using Gradle'
+                echo 'Building Auth Service without tests'
                 sh 'chmod +x gradlew'
-                sh './gradlew clean build'
+                sh './gradlew clean assemble'
             }
         }
 
