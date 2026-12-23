@@ -24,6 +24,13 @@ pipeline {
                 sh './gradlew bootJar'
             }
         }
+
+        stage('Docker Build') {
+            steps {
+                echo 'Creating Docker image'
+                sh 'docker build -t auth-service:latest .'
+            }
+        }
     }
 
     post {
