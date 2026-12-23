@@ -57,7 +57,6 @@ public class AuthService {
 
             throw new UnauthorizedException(Constants.INVALID_PASSWORD);
         }
-
         String token = jwtService.generateToken(user);
         return new LoginResponse(
                 token,
