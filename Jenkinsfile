@@ -18,13 +18,6 @@ pipeline {
             }
         }
 
-        // stage('Test') {
-        //     steps {
-        //         echo 'Running Unit Tests'
-        //         sh './gradlew test'
-        //     }
-        // }
-
         stage('Package') {
             steps {
                 echo 'Packaging Auth Service'
