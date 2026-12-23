@@ -27,7 +27,6 @@ public class JwtService {
 
     }
 
-
     public String generateToken(User user) {
 
         Instant now = Instant.now();

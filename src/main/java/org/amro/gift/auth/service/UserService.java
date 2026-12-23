@@ -61,7 +61,6 @@ public class UserService {
         }
 
         user.setRole(request.role());
-
         return UserResponse.from(userRepository.save(user));
     }
 }
