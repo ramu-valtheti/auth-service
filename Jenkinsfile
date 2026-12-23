@@ -31,6 +31,21 @@ pipeline {
                 sh 'docker build -t auth-service:latest .'
             }
         }
+
+        stage('Deploy Container') {
+            steps {
+                echo 'Starting Auth Service container'
+
+                sh '''
+                    docker rm -f auth-service || true
+
+                    docker run -d \
+                        --name auth-service \
+                        -p 8081:8080 \
+                        auth-service:latest
+                '''
+            }
+        }
     }
 
     post {
