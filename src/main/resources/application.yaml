@@ -21,6 +21,7 @@ jwt:
   private-key: ${JWT_PRIVATE_KEY_PATH:file:./keys/private.pem}
   public-key: ${JWT_PUBLIC_KEY_PATH:file:./keys/public.pem}
 
+
 app:
   bootstrap-admin:
     enabled: ${BOOTSTRAP_ADMIN_ENABLED:false}
